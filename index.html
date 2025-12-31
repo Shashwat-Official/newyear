@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year Countdown 2026</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #0f0f23, #1a1a2e, #16213e);
+            color: white;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            transition: background 1s ease;
+        }
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .countdown {
+            font-size: 4em;
+            margin-top: 20px;
+            color: #ffd700;
+            text-shadow: 0 0 20px #ffd700;
+        }
+        .celebration {
+            display: none;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+        .celebration.show {
+            display: block;
+            opacity: 1;
+        }
+        h1 {
+            font-size: 6em;
+            margin: 0;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #fff; }
+            to { text-shadow: 0 0 30px #ffd700; }
+        }
+        p {
+            font-size: 1.8em;
+            margin-top: 20px;
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: hsl(random(360), 100%, 50%);
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+        .firework {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #ff0000, #ffff00, #00ff00);
+            border-radius: 50%;
+            animation: burst 1.5s ease-out infinite;
+        }
+        @keyframes burst {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(2); opacity: 0.8; }
+            100% { transform: scale(4); opacity: 0; }
+        }
+        audio {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div id="countdown" class="countdown">New Year Countdown: Calculating...</div>
+    <div id="celebration" class="celebration">
+        <br><br><br>
+        <h1>Happy New Year 2026!!!</h1>
+        <br><br><br>
+        <div style=" width: 50%;
+  margin: 0 auto;
+  background-color: rgba(126, 168, 167, 0.5);
+  border-radius: 15px;
+  padding: 20px;
+  color: white;
+  text-align: center;">
+            <p>
+         Wishing you good health and a steady year ahead. May the coming months bring progress, 
+         clarity, and positive outcomes in what you're working on. I hope things move in the right 
+         direction for you. Wishing you a solid and fulfilling year.</p></div>
+    </div>
+    <audio id="music" loop>
+        <source src="https://www.soundjay.com/misc/sounds/fireworks-01.wav" type="audio/wav">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // Generate twinkling stars
+        function createStars() {
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.width = star.style.height = Math.random() * 3 + 1 + 'px';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                document.querySelector('.stars').appendChild(star);
+            }
+        }
+        createStars();
+
+        let celebrationTriggered = false;
+
+        // Update countdown
+        function updateCountdown() {
+            const now = new Date();
+            const newYear = new Date('January 1, 2026 00:00:00');
+            const diff = newYear - now;
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                document.getElementById('countdown').textContent = `New Year Countdown: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+            } else {
+                document.getElementById('countdown').textContent = '';
+                if (!celebrationTriggered) {
+                    triggerCelebration();
+                    celebrationTriggered = true;
+                }
+            }
+        }
+
+        // Trigger celebration when countdown hits zero
+        function triggerCelebration() {
+            const celebration = document.getElementById('celebration');
+            celebration.classList.add('show');
+            // Change to a beautiful but not too bright background (darker festive gradient)
+            document.body.style.background = 'linear-gradient(to bottom, #2c3e50, #34495e, #1abc9c)';
+
+            // Play music
+            const music = document.getElementById('music');
+            music.play();
+
+            // Generate confetti
+            for (let i = 0; i < 200; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 5000);
+                }, Math.random() * 2000);
+            }
+
+            // Launch fireworks
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.left = Math.random() * 100 + 'vw';
+                    firework.style.top = Math.random() * 60 + 'vh';
+                    firework.style.animationDelay = Math.random() * 1 + 's';
+                    document.body.appendChild(firework);
+                    setTimeout(() => firework.remove(), 1500);
+                }, Math.random() * 3000);
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
